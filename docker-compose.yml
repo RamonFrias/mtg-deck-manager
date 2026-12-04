@@ -1,0 +1,25 @@
+# MySQL opcional para quem não tem MySQL instalado. Porta 3307 para não brigar com um MySQL local na 3306,
+# aberta só em 127.0.0.1 (o banco não fica exposto para a rede).
+# Uso: copie .env.example para .env, preencha as senhas e rode `docker compose up -d`.
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: mtgdecks-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?defina no .env}
+      MYSQL_DATABASE: mtgdecks
+      MYSQL_USER: ${MYSQL_USER:-mtgdecks}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?defina no .env}
+    ports:
+      - '127.0.0.1:3307:3306'
+    volumes:
+      - mtgdecks-mysql:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mtgdecks-mysql:

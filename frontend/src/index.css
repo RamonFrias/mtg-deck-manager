@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+
+/* Cores do app (tokens). As cores de mana seguem os símbolos do Magic: W U B R G. */
+@theme {
+  --color-mana-white: #f8f6d8;
+  --color-mana-blue: #0e68ab;
+  --color-mana-black: #150b00;
+  --color-mana-red: #d3202a;
+  --color-mana-green: #00733e;
+  --color-mana-colorless: #ccc2c0;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  @apply min-h-screen bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+}
