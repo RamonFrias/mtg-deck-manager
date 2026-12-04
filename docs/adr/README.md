@@ -1,0 +1,10 @@
+# Decisões de arquitetura (ADRs)
+
+Cada decisão importante vira um arquivo curto: contexto, decisão, alternativas e consequências. ADR aceito não é reescrito; se a decisão mudar, cria-se outro que o substitui.
+
+| # | Decisão | Status |
+|---|---|---|
+| [0001](0001-monolito-clean-architecture.md) | Monólito com Clean Architecture enxuta | Aceito |
+| [0002](0002-mysql-provider-oficial.md) | MySQL com o provider oficial da Oracle | Aceito |
+| [0003](0003-autenticacao-identity-cookie.md) | Identity com login por usuário e cookie HttpOnly | Aceito |
+| [0004](0004-react-vite.md) | Frontend em React + Vite | Aceito |
