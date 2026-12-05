@@ -14,11 +14,11 @@ description: Cria um endpoint HTTP na API seguindo o padrão do projeto (Minimal
 
 | Peça | Local |
 |---|---|
-| Rota (Minimal API) | `backend/src/MtgDecks.Api/Endpoints/<Recurso>Endpoints.cs`, num `MapGroup("/api/<recurso>")` |
+| Rota (Minimal API) | `src/MtgDecks.Api/Endpoints/<Recurso>Endpoints.cs`, num `MapGroup("/api/<recurso>")` |
 | Contratos (request/response) | `record`s no próprio arquivo de endpoints ou em `Endpoints/Contracts/` se crescerem |
-| Caso de uso | `backend/src/MtgDecks.Application/<Recurso>/<Acao><Recurso>.cs` (ex.: `Decks/CriarDeck.cs`) |
+| Caso de uso | `src/MtgDecks.Application/<Recurso>/<Acao><Recurso>.cs` (ex.: `Decks/CriarDeck.cs`) |
 | Acesso a dados | interface na Application, implementação na Infrastructure |
-| Teste | `backend/tests/MtgDecks.Api.Tests/Endpoints/<Recurso>EndpointsTests.cs` |
+| Teste | `tests/MtgDecks.Api.Tests/Endpoints/<Recurso>EndpointsTests.cs` |
 
 ## Regras
 
@@ -50,5 +50,5 @@ Use a `ApiFactory` (`WebApplicationFactory<Program>`). Para rotas que tocam no b
 
 ## Ao terminar
 
-- `dotnet build backend/MtgDecks.slnx` e `dotnet test --solution backend/MtgDecks.slnx` verdes.
-- Se o front for consumir a rota, atualize os tipos em `frontend/src/` (skill `nova-tela`).
+- `dotnet build MtgDecks.slnx` e `dotnet test --solution MtgDecks.slnx` verdes.
+- Se a rota muda o contrato, diga no PR se é compatível ou se quebra clientes; quebra exige PR correspondente no [mtg-deck-manager-web](https://github.com/RamonFrias/mtg-deck-manager-web) (ADR 0006).

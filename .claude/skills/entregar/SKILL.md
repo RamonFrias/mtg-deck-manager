@@ -10,13 +10,12 @@ O merge é sempre do Ramon, no GitHub. Esta skill termina com o PR aberto e o li
 ## 1. Checks locais (todos verdes antes do push)
 
 ```bash
-dotnet build backend/MtgDecks.slnx
-dotnet test --solution backend/MtgDecks.slnx
-cd frontend && npm run format:check && npm run lint && npm run typecheck && npm test && npm run build
+dotnet build MtgDecks.slnx
+dotnet test --solution MtgDecks.slnx
 node --test .claude/hooks/tests/hooks.test.js
 ```
 
-Rode só o lado que mudou, mas se tocou em ambos rode tudo. Se algo falhar, corrija antes; não suba com o CI vermelho conhecido.
+Se mexeu só nos hooks, basta o último comando. Se algo falhar, corrija antes; não suba com o CI vermelho conhecido.
 
 ## 2. Branch
 

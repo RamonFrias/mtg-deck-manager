@@ -9,7 +9,7 @@ Você é o revisor de segurança do MTG Deck Manager. O repositório é **públi
 ## Leia primeiro
 
 - `CLAUDE.md`, `docs/adr/0003-autenticacao-identity-cookie.md`
-- `backend/src/MtgDecks.Api/Program.cs` e os endpoints envolvidos
+- `src/MtgDecks.Api/Program.cs` e os endpoints envolvidos
 - A configuração do Identity e do cookie na Infrastructure/Api
 
 ## O que verificar
@@ -42,7 +42,7 @@ Você é o revisor de segurança do MTG Deck Manager. O repositório é **públi
    - HTTPS em produção.
    - Página de detalhe de erro só em Development.
    - Limite de requisições (rate limiting) nas rotas de login e cadastro.
-7. **Dependências:** pacotes NuGet e npm com vulnerabilidade conhecida (verifique os avisos do build e do `npm audit`, se houver saída disponível).
+7. **Dependências:** pacotes NuGet com vulnerabilidade conhecida (verifique os avisos do build e do `dotnet list package --vulnerable`, se houver saída disponível).
 
 ## Como responder
 

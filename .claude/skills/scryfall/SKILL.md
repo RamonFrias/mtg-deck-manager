@@ -16,17 +16,17 @@ Documentação oficial: https://scryfall.com/docs/api. Leia a página do endpoin
 
 ## Arquitetura no projeto
 
-O front **não** chama a Scryfall direto. O backend faz de intermediário:
+Os clientes (web, futuro mobile) **não** chamam a Scryfall direto. A API faz de intermediária:
 
 ```
-React (debounce 300 ms, mínimo 2 letras)
+Cliente web/mobile (debounce 300 ms, mínimo 2 letras)
   → GET /api/cards/autocomplete?q=...      (MtgDecks.Api)
     → ICardCatalog (Application)
       → ScryfallCardCatalog (Infrastructure): HttpClient tipado + IMemoryCache + limitador de taxa
         → https://api.scryfall.com
 ```
 
-Por que passar pelo backend:
+Por que passar pela API:
 
 - o navegador não deixa definir `User-Agent`;
 - o cache e o limite de taxa ficam num lugar só, para todos os usuários;
@@ -61,5 +61,5 @@ Configuração na Infrastructure:
 
 ## Testes
 
-- Nunca chame a Scryfall de verdade nos testes. Use um `HttpMessageHandler` falso que devolve JSONs gravados de exemplo, em `backend/tests/.../Fixtures/scryfall/`.
+- Nunca chame a Scryfall de verdade nos testes. Use um `HttpMessageHandler` falso que devolve JSONs gravados de exemplo, em `tests/.../Fixtures/scryfall/`.
 - Teste os casos de 404, 429 (com nova tentativa) e de carta de duas faces.

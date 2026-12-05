@@ -10,8 +10,8 @@ description: Gera e revisa uma migration do EF Core para o MySQL (nome, SQL gera
 ```bash
 dotnet tool restore
 dotnet tool run dotnet-ef migrations add <NomeEmPascalCase> \
-  --project backend/src/MtgDecks.Infrastructure \
-  --startup-project backend/src/MtgDecks.Api \
+  --project src/MtgDecks.Infrastructure \
+  --startup-project src/MtgDecks.Api \
   --output-dir Persistence/Migrations
 ```
 
@@ -29,7 +29,7 @@ dotnet tool run dotnet-ef migrations add <NomeEmPascalCase> \
    - FKs e cascata.
 2. Veja o SQL que vai rodar:
    ```bash
-   dotnet tool run dotnet-ef migrations script <MigrationAnterior> <NovaMigration> --project backend/src/MtgDecks.Infrastructure --startup-project backend/src/MtgDecks.Api
+   dotnet tool run dotnet-ef migrations script <MigrationAnterior> <NovaMigration> --project src/MtgDecks.Infrastructure --startup-project src/MtgDecks.Api
    ```
 3. **Perda de dados:** `DropColumn`, `DropTable`, `AlterColumn` que diminui tamanho ou troca tipo, e `RenameColumn` que o EF interpretou como drop + add. Se aparecer algum, avise o usuário e proponha uma migração em etapas: cria a coluna nova, copia os dados, remove a antiga numa migration futura.
 4. **Coluna nova obrigatória em tabela com dados:** precisa de `defaultValue` ou de um preenchimento antes do `NOT NULL`.
@@ -38,7 +38,7 @@ dotnet tool run dotnet-ef migrations add <NomeEmPascalCase> \
 ## Aplicar no banco local
 
 ```bash
-dotnet tool run dotnet-ef database update --project backend/src/MtgDecks.Infrastructure --startup-project backend/src/MtgDecks.Api
+dotnet tool run dotnet-ef database update --project src/MtgDecks.Infrastructure --startup-project src/MtgDecks.Api
 ```
 
 ## Regras que os hooks garantem

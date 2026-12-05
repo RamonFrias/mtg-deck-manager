@@ -9,7 +9,7 @@ As regras de cada formato vivem no Domain, num só lugar. A lista de formatos e 
 
 ## Modelo
 
-`backend/src/MtgDecks.Domain/Formats/`:
+`src/MtgDecks.Domain/Formats/`:
 
 - `DeckFormat` (enum com valores explícitos, gravado como `int`).
 - `FormatRules` (record): o que cada formato permite.
@@ -31,7 +31,7 @@ As regras de cada formato vivem no Domain, num só lugar. A lista de formatos e 
 
 ## Passo a passo
 
-1. **Teste primeiro** (`backend/tests/MtgDecks.Domain.Tests/Formats/<Formato>Tests.cs`), cobrindo as bordas:
+1. **Teste primeiro** (`tests/MtgDecks.Domain.Tests/Formats/<Formato>Tests.cs`), cobrindo as bordas:
    - deck principal: no mínimo − 1, no mínimo e, se houver máximo, no máximo e no máximo + 1;
    - sideboard: o máximo e o máximo + 1; se o formato não tem sideboard, 1 carta já é erro;
    - cópias: o limite e o limite + 1 de uma carta comum; básicos acima do limite (permitido);

@@ -1,6 +1,8 @@
-# MTG Deck Manager
+# MTG Deck Manager · API
 
-Aplicação web para cadastrar seus decks de Magic: The Gathering, lembrar o que tem em cada um e, em breve, compartilhar com a sua comunidade para todo mundo ver os decks de todo mundo.
+API do MTG Deck Manager, um app para cadastrar seus decks de Magic: The Gathering, lembrar o que tem em cada um e, em breve, compartilhar com a sua comunidade para todo mundo ver os decks de todo mundo.
+
+O frontend web fica em [mtg-deck-manager-web](https://github.com/RamonFrias/mtg-deck-manager-web). Esta API também vai atender um app mobile no futuro.
 
 > Projeto em construção. Veja o [roadmap](#roadmap).
 
@@ -11,8 +13,7 @@ Aplicação web para cadastrar seus decks de Magic: The Gathering, lembrar o que
 | API | ASP.NET Core 10 (Minimal APIs), OpenAPI + Scalar |
 | Dados | EF Core 10 + MySQL 8 (provider oficial `MySql.EntityFrameworkCore`) |
 | Autenticação | ASP.NET Core Identity, login por nome de usuário, cookie HttpOnly |
-| Web | React 19, Vite, TypeScript, React Router, TanStack Query, React Hook Form + Zod, Tailwind |
-| Testes | xUnit v3 e WebApplicationFactory (backend; testes com MySQL via Testcontainers entram com as tabelas) · Vitest + Testing Library (web) |
+| Testes | xUnit v3 e WebApplicationFactory (testes com MySQL via Testcontainers entram com as tabelas) |
 | CI | GitHub Actions |
 
 As decisões e o porquê de cada uma estão em [docs/adr](docs/adr).
@@ -20,21 +21,19 @@ As decisões e o porquê de cada uma estão em [docs/adr](docs/adr).
 ## Estrutura
 
 ```
-backend/
-  src/
-    MtgDecks.Domain          regras de negócio (deck, formatos, limites)
-    MtgDecks.Application     casos de uso
-    MtgDecks.Infrastructure  EF Core, MySQL, Identity, Scryfall
-    MtgDecks.Api             endpoints HTTP
-  tests/
-frontend/                    app React
-docs/adr/                    decisões de arquitetura
-docker-compose.yml           MySQL opcional
+src/
+  MtgDecks.Domain          regras de negócio (deck, formatos, limites)
+  MtgDecks.Application     casos de uso
+  MtgDecks.Infrastructure  EF Core, MySQL, Identity, Scryfall
+  MtgDecks.Api             endpoints HTTP
+tests/
+docs/adr/                  decisões de arquitetura
+docker-compose.yml         MySQL opcional
 ```
 
 ## Rodando localmente
 
-Pré-requisitos: [.NET SDK 10](https://dotnet.microsoft.com/download), [Node 24](https://nodejs.org) e MySQL 8 (instalado ou pelo Docker).
+Pré-requisitos: [.NET SDK 10](https://dotnet.microsoft.com/download) e MySQL 8 (instalado ou pelo Docker).
 
 ### 1. Banco de dados
 
@@ -51,42 +50,37 @@ Ou suba pelo Docker (porta 3307): copie `.env.example` para `.env`, preencha as 
 ### 2. Connection string (fica fora do Git)
 
 ```bash
-dotnet user-secrets set "ConnectionStrings:MtgDecks" "Server=localhost;Port=3306;Database=mtgdecks;User=mtgdecks;Password=<sua senha>" --project backend/src/MtgDecks.Api
+dotnet user-secrets set "ConnectionStrings:MtgDecks" "Server=localhost;Port=3306;Database=mtgdecks;User=mtgdecks;Password=<sua senha>" --project src/MtgDecks.Api
 ```
 
 ### 3. API
 
 ```bash
 dotnet tool restore
-dotnet run --project backend/src/MtgDecks.Api
+dotnet run --project src/MtgDecks.Api
 ```
 
-A API sobe em http://localhost:5080. A documentação interativa fica em http://localhost:5080/scalar.
+A API sobe em http://localhost:5080:
 
-### 4. Web
+- documentação interativa: http://localhost:5080/scalar;
+- contrato OpenAPI: http://localhost:5080/openapi/v1.json.
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Abra http://localhost:5173. O Vite repassa as chamadas `/api` para a API.
+Para usar pelo navegador, rode também o [frontend web](https://github.com/RamonFrias/mtg-deck-manager-web).
 
 ### Testes
 
 ```bash
-dotnet test --solution backend/MtgDecks.slnx
-cd frontend && npm test
+dotnet test --solution MtgDecks.slnx
 ```
 
 ## Roadmap
 
-- [x] Fundação: solução .NET, app React, CI
+- [x] Fundação: solução .NET, CI
 - [ ] Autenticação: cadastro, login e logout por nome de usuário
-- [ ] Decks (API): criar, editar, excluir e ver; formatos com regras de limite; deck público ou privado
-- [ ] Decks (web): telas de lista, edição e visualização, com autocomplete de cartas pela Scryfall
+- [ ] Decks: criar, editar, excluir e ver; formatos com regras de limite; deck público ou privado
+- [ ] Cartas: autocomplete e validação pela Scryfall
 - [ ] Comunidade: ver os decks públicos de outros jogadores
+- [ ] Autenticação por token para o app mobile
 - [ ] Importar e exportar lista no formato do MTG Arena
 
 ## Contribuindo

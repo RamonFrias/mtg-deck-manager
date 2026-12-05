@@ -97,7 +97,7 @@ test('hook de aviso com erro interno sai com exit 1 e mensagem, sem bloquear', (
 
 // ---------- H1 protect-secrets ----------
 test('protect-secrets bloqueia senha em connection string de arquivo de configuração', () => {
-  const r = runHook('protect-secrets.js', plain, writeTool(plain, 'backend/src/MtgDecks.Api/appsettings.json',
+  const r = runHook('protect-secrets.js', plain, writeTool(plain, 'src/MtgDecks.Api/appsettings.json',
     `{ "ConnectionStrings": { "MtgDecks": "Server=localhost;User=root;${PASS}=SenhaForte123" } }`));
   assert.equal(verdict(r), 'deny');
   assert.match(r.stderr, /senha em connection string/);
@@ -105,7 +105,7 @@ test('protect-secrets bloqueia senha em connection string de arquivo de configur
 
 test('protect-secrets aceita placeholders, inclusive com espaço', () => {
   for (const value of ['<sua senha>', '${MYSQL_PASSWORD}', 'changeme', '<senha>']) {
-    const r = runHook('protect-secrets.js', plain, writeTool(plain, 'backend/src/MtgDecks.Api/appsettings.json',
+    const r = runHook('protect-secrets.js', plain, writeTool(plain, 'src/MtgDecks.Api/appsettings.json',
       `{ "ConnectionStrings": { "MtgDecks": "Server=localhost;${PASS}=${value}" } }`));
     assert.equal(verdict(r), 'allow', value);
   }
@@ -115,25 +115,25 @@ test('protect-secrets aceita placeholders, inclusive com espaço', () => {
 });
 
 test('protect-secrets olha só literais de string no código', () => {
-  const ok = runHook('protect-secrets.js', plain, writeTool(plain, 'backend/src/MtgDecks.Domain/Users/User.cs',
+  const ok = runHook('protect-secrets.js', plain, writeTool(plain, 'src/MtgDecks.Domain/Users/User.cs',
     `public class User { public void Set(string senha) { ${PASS} = senha; } public string ${PASS} { get; set; } = ""; }`));
   assert.equal(verdict(ok), 'allow');
-  const bad = runHook('protect-secrets.js', plain, writeTool(plain, 'backend/src/MtgDecks.Api/Program.cs',
+  const bad = runHook('protect-secrets.js', plain, writeTool(plain, 'src/MtgDecks.Api/Program.cs',
     `var cs = "Server=localhost;${PWD}=abc123";`));
   assert.equal(verdict(bad), 'deny');
-  const ts = runHook('protect-secrets.js', plain, writeTool(plain, 'frontend/src/lib/db.ts',
+  const ts = runHook('protect-secrets.js', plain, writeTool(plain, 'src/lib/db.ts',
     `const cs = 'Server=x;${PASS}=abc123'`));
   assert.equal(verdict(ts), 'deny');
 });
 
 test('protect-secrets bloqueia segredo em JSON, token do GitHub e chave privada', () => {
-  const json = runHook('protect-secrets.js', plain, writeTool(plain, 'frontend/config.json', '{ "apiKey": "abc123def" }'));
+  const json = runHook('protect-secrets.js', plain, writeTool(plain, 'config/app.json', '{ "apiKey": "abc123def" }'));
   assert.equal(verdict(json), 'deny');
   const token = runHook('protect-secrets.js', plain, writeTool(plain, 'docs/notas.md', `token: gho_${'a'.repeat(36)}`));
   assert.equal(verdict(token), 'deny');
   const key = runHook('protect-secrets.js', plain, writeTool(plain, 'docs/key.md', PRIVATE_KEY));
   assert.equal(verdict(key), 'deny');
-  const edit = runHook('protect-secrets.js', plain, editTool(plain, 'backend/src/MtgDecks.Api/appsettings.json', '"x"', `"${PASS}=Real123"`));
+  const edit = runHook('protect-secrets.js', plain, editTool(plain, 'src/MtgDecks.Api/appsettings.json', '"x"', `"${PASS}=Real123"`));
   assert.equal(verdict(edit), 'deny');
 });
 
@@ -141,18 +141,17 @@ test('protect-secrets bloqueia .env real, .git e pastas geradas; libera .env.exa
   assert.equal(verdict(runHook('protect-secrets.js', plain, writeTool(plain, '.env', 'A=1'))), 'deny');
   assert.equal(verdict(runHook('protect-secrets.js', plain, writeTool(plain, '.env.local', 'A=1'))), 'deny');
   assert.equal(verdict(runHook('protect-secrets.js', plain, writeTool(plain, '.env.example', 'A=<valor>'))), 'allow');
-  for (const rel of ['.git/config', 'backend/src/MtgDecks.Api/bin/x.json', 'frontend/node_modules/x/index.js', 'frontend/dist/index.html']) {
+  for (const rel of ['.git/config', 'src/MtgDecks.Api/bin/x.json', 'node_modules/x/index.js', 'dist/index.html']) {
     assert.equal(verdict(runHook('protect-secrets.js', plain, writeTool(plain, rel, 'x'))), 'deny', rel);
   }
-  assert.equal(verdict(runHook('protect-secrets.js', plain, writeTool(plain, 'backend/src/MtgDecks.Domain/Deck.cs', 'class Deck {}'))), 'allow');
+  assert.equal(verdict(runHook('protect-secrets.js', plain, writeTool(plain, 'src/MtgDecks.Domain/Deck.cs', 'class Deck {}'))), 'allow');
 });
 
 test('protect-secrets limita o agent qa a arquivos de teste', () => {
   const qa = { agent_type: 'qa' };
-  assert.equal(verdict(runHook('protect-secrets.js', plain, writeTool(plain, 'backend/src/MtgDecks.Domain/Deck.cs', 'x', qa))), 'deny');
-  assert.equal(verdict(runHook('protect-secrets.js', plain, writeTool(plain, 'backend/tests/MtgDecks.Domain.Tests/DeckTests.cs', 'x', qa))), 'allow');
-  assert.equal(verdict(runHook('protect-secrets.js', plain, writeTool(plain, 'frontend/src/pages/HomePage.test.tsx', 'x', qa))), 'allow');
-  assert.equal(verdict(runHook('protect-secrets.js', plain, writeTool(plain, 'frontend/src/pages/HomePage.tsx', 'x', qa))), 'deny');
+  assert.equal(verdict(runHook('protect-secrets.js', plain, writeTool(plain, 'src/MtgDecks.Domain/Deck.cs', 'x', qa))), 'deny');
+  assert.equal(verdict(runHook('protect-secrets.js', plain, writeTool(plain, 'tests/MtgDecks.Domain.Tests/DeckTests.cs', 'x', qa))), 'allow');
+  assert.equal(verdict(runHook('protect-secrets.js', plain, writeTool(plain, 'src/MtgDecks.Api/Program.cs', 'x', qa))), 'deny');
 });
 
 test('protect-secrets varre o que pode entrar no commit', () => {
@@ -225,7 +224,7 @@ test('git-guard bloqueia merge de PR pelo gh e pela API', () => {
 test('dangerous-commands bloqueia comandos destrutivos', () => {
   for (const cmd of [
     'git reset --hard HEAD~1', 'git clean -fd', 'git checkout .', 'git restore .', 'git stash clear',
-    'rm -rf backend', 'rm -rf ./frontend/', 'Remove-Item -Recurse -Force .claude', 'rm -rf backend/src',
+    'rm -rf src', 'rm -rf ./tests/', 'Remove-Item -Recurse -Force .claude', 'rm -rf docs',
     'docker compose down -v', 'docker volume rm mtgdecks-mysql', 'docker system prune -a',
     'mysql -u root -e "DROP DATABASE mtgdecks"', 'mysql -e "truncate table Decks"',
     'dotnet ef database drop --force', 'dotnet tool run dotnet-ef database update 0',
@@ -236,8 +235,8 @@ test('dangerous-commands bloqueia comandos destrutivos', () => {
 
 test('dangerous-commands libera comandos do dia a dia', () => {
   for (const cmd of [
-    'git status', 'git checkout -b feat/x', 'git restore --staged .', 'rm -rf backend/src/MtgDecks.Api/bin',
-    'rm -rf frontend/node_modules', 'docker compose down', 'dotnet tool run dotnet-ef database update',
+    'git status', 'git checkout -b feat/x', 'git restore --staged .', 'rm -rf src/MtgDecks.Api/bin',
+    'rm -rf TestResults', 'docker compose down', 'dotnet tool run dotnet-ef database update',
     'dotnet ef migrations add CriaDecks', 'npm run build',
     'git commit -m "feat: truncate name to 50"', 'git commit -m "docs: explica drop table"', 'grep -rn "drop table" docs',
   ]) {
@@ -247,10 +246,10 @@ test('dangerous-commands libera comandos do dia a dia', () => {
 
 test('dangerous-commands limita os comandos do agent qa', () => {
   const qa = { agent_type: 'qa' };
-  for (const cmd of ['dotnet test --solution backend/MtgDecks.slnx', 'git diff', 'cd frontend && npm test', 'npx vitest run']) {
+  for (const cmd of ['dotnet test --solution MtgDecks.slnx', 'git diff', 'dotnet build MtgDecks.slnx']) {
     assert.equal(verdict(runHook('dangerous-commands.js', plain, bash(cmd, qa))), 'allow', cmd);
   }
-  for (const cmd of ['rm arquivo.txt', 'echo x > a.cs', 'git commit -m "test: x"', 'sed -i s/a/b/ x.cs']) {
+  for (const cmd of ['rm arquivo.txt', 'npm install', 'echo x > a.cs', 'git commit -m "test: x"', 'sed -i s/a/b/ x.cs']) {
     assert.equal(verdict(runHook('dangerous-commands.js', plain, bash(cmd, qa))), 'deny', cmd);
   }
 });
@@ -258,7 +257,7 @@ test('dangerous-commands limita os comandos do agent qa', () => {
 // ---------- H4 protect-migrations ----------
 test('protect-migrations bloqueia ModelSnapshot e migration que já está na main', () => {
   const root = gitRepo();
-  const dir = 'backend/src/MtgDecks.Infrastructure/Persistence/Migrations';
+  const dir = 'src/MtgDecks.Infrastructure/Persistence/Migrations';
   try {
     write(root, `${dir}/20261204_CriaDecks.cs`, 'class A {}');
     git(root, 'add', '.');
@@ -268,7 +267,7 @@ test('protect-migrations bloqueia ModelSnapshot e migration que já está na mai
     assert.equal(verdict(runHook('protect-migrations.js', root, editTool(root, `${dir}/20261204_CriaDecks.cs`, 'A', 'B'))), 'deny');
     assert.equal(verdict(runHook('protect-migrations.js', root, writeTool(root, `${dir}/AppDbContextModelSnapshot.cs`, 'x'))), 'deny');
     assert.equal(verdict(runHook('protect-migrations.js', root, writeTool(root, `${dir}/20261205_NovaColuna.cs`, 'x'))), 'allow');
-    assert.equal(verdict(runHook('protect-migrations.js', root, writeTool(root, 'backend/src/MtgDecks.Domain/Deck.cs', 'x'))), 'allow');
+    assert.equal(verdict(runHook('protect-migrations.js', root, writeTool(root, 'src/MtgDecks.Domain/Deck.cs', 'x'))), 'allow');
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
@@ -302,29 +301,26 @@ test('commit-message exige Conventional Commits', () => {
 });
 
 // ---------- H5 format-on-edit ----------
-test('format-on-edit ignora arquivos fora do backend/frontend e avisa sem Prettier instalado', () => {
-  const ignored = runHook('format-on-edit.js', plain, writeTool(plain, 'docs/adr/0001.md', '# x'));
-  assert.equal(ignored.code, 0);
-  assert.equal(ignored.json, null);
-
-  write(plain, 'frontend/src/a.ts', 'const a=1');
-  const r = runHook('format-on-edit.js', plain, writeTool(plain, 'frontend/src/a.ts', 'const a=1'));
-  assert.equal(r.code, 0);
-  assert.match(r.json.systemMessage, /Prettier não instalado/);
+test('format-on-edit ignora o que não é .cs de src/ ou tests/', () => {
+  for (const rel of ['docs/adr/0001.md', 'src/a.ts', 'src/MtgDecks.Api/obj/x.cs', 'outra/A.cs']) {
+    const r = runHook('format-on-edit.js', plain, writeTool(plain, rel, 'x'));
+    assert.equal(r.code, 0, rel);
+    assert.equal(r.json, null, rel);
+  }
 });
 
 // ---------- H6/H7 track-changes + stop-checks ----------
-test('track-changes anota alterações do backend, frontend e Domain', () => {
+test('track-changes anota alterações de build e do Domain', () => {
   const session = `track-${process.pid}`;
   const evt = { session_id: session };
   try {
-    runHook('track-changes.js', plain, { ...writeTool(plain, 'backend/src/MtgDecks.Domain/Decks/Deck.cs', 'x'), session_id: session });
-    runHook('track-changes.js', plain, { ...writeTool(plain, 'frontend/src/pages/X.tsx', 'x'), session_id: session });
+    runHook('track-changes.js', plain, { ...writeTool(plain, 'src/MtgDecks.Domain/Decks/Deck.cs', 'x'), session_id: session });
+    runHook('track-changes.js', plain, { ...writeTool(plain, 'Directory.Packages.props', 'x'), session_id: session });
     runHook('track-changes.js', plain, { ...writeTool(plain, 'docs/x.md', 'x'), session_id: session });
-    runHook('track-changes.js', plain, { ...writeTool(plain, 'backend/src/MtgDecks.Api/obj/x.cs', 'x'), session_id: session });
+    runHook('track-changes.js', plain, { ...writeTool(plain, 'src/MtgDecks.Api/obj/x.cs', 'x'), session_id: session });
 
-    assert.deepEqual(L.readState(evt, 'pending-build', []), ['backend/src/MtgDecks.Domain/Decks/Deck.cs', 'frontend/src/pages/X.tsx']);
-    assert.deepEqual(L.readState(evt, 'pending-domain', []), ['backend/src/MtgDecks.Domain/Decks/Deck.cs']);
+    assert.deepEqual(L.readState(evt, 'pending-build', []), ['src/MtgDecks.Domain/Decks/Deck.cs', 'Directory.Packages.props']);
+    assert.deepEqual(L.readState(evt, 'pending-domain', []), ['src/MtgDecks.Domain/Decks/Deck.cs']);
   } finally {
     L.clearState(evt, 'pending-build');
     L.clearState(evt, 'pending-domain');
@@ -337,19 +333,20 @@ test('stop-checks sem alterações não faz nada', () => {
   assert.equal(r.json, null);
 });
 
-test('stop-checks avisa quando o frontend não tem dependências instaladas', () => {
+test('stop-checks bloqueia quando o build falha e mantém a alteração pendente', () => {
   const session = `stop-${process.pid}`;
   const evt = { session_id: session };
   try {
-    L.writeState(evt, 'pending-build', ['frontend/src/x.ts']);
+    // a pasta temporária não tem MtgDecks.slnx: o dotnet build falha
+    L.writeState(evt, 'pending-build', ['src/MtgDecks.Api/Program.cs']);
     const r = runHook('stop-checks.js', plain, { hook_event_name: 'Stop', session_id: session });
-    assert.equal(r.code, 0);
-    assert.notEqual(r.json.decision, 'block');
-    assert.match(r.json.systemMessage, /npm install/);
-    // a etapa não rodou: a alteração continua pendente para o próximo Stop
-    assert.deepEqual(L.readState(evt, 'pending-build', []), ['frontend/src/x.ts']);
+    assert.equal(r.code, 0, r.stderr);
+    assert.equal(r.json.decision, 'block');
+    assert.match(r.json.reason, /dotnet build MtgDecks.slnx/);
+    assert.deepEqual(L.readState(evt, 'pending-build', []), ['src/MtgDecks.Api/Program.cs']);
   } finally {
     L.clearState(evt, 'pending-build');
+    L.clearState(evt, 'stop-blocks');
   }
 });
 

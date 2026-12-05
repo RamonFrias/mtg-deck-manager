@@ -9,12 +9,6 @@ TestResults/
 *.trx
 coverage/
 
-# Node / Vite
-node_modules/
-dist/
-*.tsbuildinfo
-*.log
-
 # Certificados e chaves
 *.pfx
 *.pem

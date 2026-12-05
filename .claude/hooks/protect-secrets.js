@@ -73,10 +73,8 @@ const ADVICE =
 const AGENT_SCOPES = {
   qa: {
     allowed: (rel) =>
-      rel.startsWith('backend/tests/') ||
-      rel.startsWith('frontend/src/test/') ||
-      /^frontend\/src\/.+\.test\.tsx?$/.test(rel),
-    why: 'o agent qa só escreve testes (backend/tests/, frontend/src/**/*.test.ts(x) e frontend/src/test/). Reporte o bug no código de produção em vez de corrigi-lo.',
+      rel.startsWith('tests/'),
+    why: 'o agent qa só escreve testes (pasta tests/). Reporte o bug no código de produção em vez de corrigi-lo.',
   },
 };
 

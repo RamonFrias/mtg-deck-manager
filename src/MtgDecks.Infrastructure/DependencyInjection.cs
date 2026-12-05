@@ -15,7 +15,7 @@ public static class DependencyInjection
             ?? throw new InvalidOperationException(
                 $"Connection string '{ConnectionStringName}' não configurada. Rode " +
                 $"dotnet user-secrets set \"ConnectionStrings:{ConnectionStringName}\" \"<connection string>\" " +
-                "--project backend/src/MtgDecks.Api (passo a passo no README).");
+                "--project src/MtgDecks.Api (passo a passo no README).");
 
         services.AddDbContext<AppDbContext>(options => options.UseMySQL(connectionString));
         return services;
