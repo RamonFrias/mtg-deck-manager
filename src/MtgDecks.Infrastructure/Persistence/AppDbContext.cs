@@ -1,13 +1,18 @@
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using MtgDecks.Infrastructure.Identity;
 
 namespace MtgDecks.Infrastructure.Persistence;
 
-/// <summary>Contexto do EF Core. As tabelas entram nos próximos PRs (Identity no PR 2, decks no PR 3).</summary>
-public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+/// <summary>
+/// Contexto do EF Core. Herda o modelo de usuários do Identity sem as tabelas de papéis (roles), que o app
+/// ainda não usa; se surgir um papel de administrador, troca-se para IdentityDbContext numa migration nova.
+/// </summary>
+public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityUserContext<AppUser, Guid>(options)
 {
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    protected override void OnModelCreating(ModelBuilder builder)
     {
-        base.OnModelCreating(modelBuilder);
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+        base.OnModelCreating(builder);
+        builder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
     }
 }
