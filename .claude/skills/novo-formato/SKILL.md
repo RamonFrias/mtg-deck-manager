@@ -5,7 +5,7 @@ description: Adiciona ou altera um formato de deck de Magic (Standard, Pauper, C
 
 # Novo formato
 
-As regras de cada formato vivem no Domain, num só lugar. A lista de formatos e os números precisam bater com a decisão registrada em `docs/adr` (ADR de formatos). Se esse ADR ainda não existir, ou a regra não estiver nele, pergunte ao Ramon antes de implementar e registre a resposta num ADR (skill `adr`).
+As regras de cada formato vivem no Domain, num só lugar. A lista de formatos e os números precisam bater com a decisão registrada em `docs/adr/0005-regras-por-formato.md` (ou no ADR que o substituir). Se esse ADR ainda não existir, ou a regra não estiver nele, pergunte ao Ramon antes de implementar e registre a resposta num ADR (skill `adr`).
 
 ## Modelo
 
@@ -27,7 +27,7 @@ As regras de cada formato vivem no Domain, num só lugar. A lista de formatos e 
 
 - **Terrenos básicos** não contam para o limite de cópias: Plains, Island, Swamp, Mountain, Forest, Wastes e as versões Snow-Covered. Identifique pelo `type_line` da Scryfall com "Basic", não por lista fixa de nomes.
 - **Cartas que permitem qualquer número de cópias** (ex.: Relentless Rats, Persistent Petitioners): o texto da carta diz "A deck can have any number of cards named". Trate como exceção ao limite de cópias.
-- **Validações que dependem de dados da Scryfall** só avisam, não bloqueiam o salvamento, enquanto o Ramon não decidir o contrário: legalidade, só comuns no Pauper e identidade de cor no Commander.
+- **Bloqueia ou avisa (ADR 0005):** passar de um máximo (deck, sideboard, cópias, singleton) é erro e impede salvar. Ficar abaixo do mínimo e as validações que dependem da Scryfall (legalidade, só comuns no Pauper, identidade de cor no Commander) viram avisos: o deck salva e a resposta traz a lista de alertas.
 
 ## Passo a passo
 

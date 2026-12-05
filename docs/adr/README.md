@@ -8,3 +8,4 @@ Cada decisão importante vira um arquivo curto: contexto, decisão, alternativas
 | [0002](0002-mysql-provider-oficial.md) | MySQL com o provider oficial da Oracle | Aceito |
 | [0003](0003-autenticacao-identity-cookie.md) | Identity com login por usuário e cookie HttpOnly | Aceito |
 | [0004](0004-react-vite.md) | Frontend em React + Vite | Aceito |
+| [0005](0005-regras-por-formato.md) | Regras de limite por formato de deck | Aceito |

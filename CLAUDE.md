@@ -23,8 +23,13 @@ Regra de negócio sempre no Domain, nunca no endpoint nem no front. O front pode
 ## Regras do domínio já decididas
 
 - Cores: Branco, Azul, Preto, Vermelho, Verde (enum `[Flags]` `DeckColors`); nenhuma cor = incolor.
-- Cada deck tem um formato, e cada formato tem suas regras de limite (deck principal, sideboard, cópias).
-- Máximo de 4 cópias por carta; terrenos básicos ilimitados (salvo formato singleton).
+- Cada deck tem um formato com regras próprias, todas no ADR 0005 (tabela de formatos). Resumo:
+  - formatos de 60 cartas têm **mínimo** de 60, sideboard até 15 e até 4 cópias;
+  - Commander tem exatamente 100 cartas, é singleton e não tem sideboard;
+  - Limitado tem mínimo de 40; Casual não tem regras.
+- Terrenos básicos são ilimitados em todos os formatos, inclusive no Commander.
+- Bloqueiam o salvamento: passar de algum máximo (deck, sideboard, cópias, singleton).
+- Só avisam: ficar abaixo do mínimo (deck incompleto) e o que depende da Scryfall (legalidade, Pauper só comuns, identidade de cor no Commander).
 - Zonas: deck principal e sideboard.
 - Deck público ou privado; só o dono edita ou exclui.
 - Nome da carta com autocomplete da Scryfall (skill `scryfall`).
