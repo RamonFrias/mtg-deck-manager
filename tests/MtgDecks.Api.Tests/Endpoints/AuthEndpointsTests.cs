@@ -177,6 +177,19 @@ public class AuthEndpointsTests(MySqlFixture db)
         Assert.Contains("userName", (await Erros(response)).Errors.Keys);
     }
 
+    [Fact]
+    public async Task Nome_que_imita_outro_com_caractere_invisivel_responde_400()
+    {
+        var nome = NomeUnico("Ana");
+        await Cadastrar(db.CreateClient(), nome);
+        var espacoDeLarguraZero = char.ConvertFromUtf32(0x200B);
+
+        var response = await Cadastrar(db.CreateClient(), nome + espacoDeLarguraZero);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(["O nome de usuário não pode ter caracteres invisíveis ou de controle."], (await Erros(response)).Errors["userName"]);
+    }
+
     // ---------- login ----------
 
     [Fact]
