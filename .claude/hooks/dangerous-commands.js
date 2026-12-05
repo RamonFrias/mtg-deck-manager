@@ -23,7 +23,7 @@ function checkGit(tokens) {
   return null;
 }
 
-const ROOT_TARGETS = new Set(['.', '..', '/', '*', '~', 'backend', 'frontend', 'docs', 'src', 'tests', '.git', '.claude', '.github']);
+const ROOT_TARGETS = new Set(['.', '..', '/', '*', '~', 'docs', 'src', 'tests', '.git', '.claude', '.github', '.config']);
 
 function checkRecursiveDelete(tokens) {
   const cmd = tokens[0].toLowerCase();
@@ -33,7 +33,7 @@ function checkRecursiveDelete(tokens) {
   if (!recursiveRm && !recursiveWin) return null;
   const targets = tokens.slice(1).filter((t) => !t.startsWith('-') && !/^\/[a-z]$/i.test(t));
   const hit = targets.find((t) => {
-    const clean = L.toPosix(t).replace(/^\.\//, '').replace(/\/+$/, '').replace(/^(backend|frontend)\/(src|tests)$/, '$1');
+    const clean = L.toPosix(t).replace(/^\.\//, '').replace(/\/+$/, '');
     return ROOT_TARGETS.has(clean || t);
   });
   return hit ? `remoção recursiva de "${hit}", uma pasta raiz do projeto.` : null;
@@ -68,8 +68,6 @@ const AGENT_COMMANDS = {
   qa: [
     GIT_READ,
     /^dotnet\s+(build|test|restore)\b/,
-    /^npm\s+(test|run\s+(test|lint|typecheck|build))\b/,
-    /^npx\s+vitest\b/,
     /^cd\s+\S+$/,
   ],
 };
@@ -82,7 +80,7 @@ function checkAgentCommand(agent, command) {
   if (/[<>`]|\$\(/.test(withoutStderr)) return `o agent ${agent} não pode usar redirecionamento (>, <) nem substituição de comando.`;
   for (const segment of L.segments(text)) {
     if (!allowed.some((re) => re.test(segment))) {
-      return `o agent ${agent} só pode rodar leitura do git, dotnet build/test e os testes do front. Recusado: \`${segment}\`.`;
+      return `o agent ${agent} só pode rodar leitura do git e dotnet build/test. Recusado: \`${segment}\`.`;
     }
   }
   return null;

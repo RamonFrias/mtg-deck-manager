@@ -4,12 +4,12 @@ Scripts em Node que o Claude Code roda sozinho em certos momentos (configurados 
 
 | # | Hook | Evento | O que faz |
 |---|---|---|---|
-| H1 | `protect-secrets.js` | antes de editar arquivo e antes de comando | Bloqueia senha, token e chave privada em arquivos e em `git commit` (varre staged, alterações e arquivos novos). Bloqueia `.env` real, `.git/`, `bin/`, `obj/`, `node_modules/`, `dist/`. Limita o agent `qa` a arquivos de teste. |
+| H1 | `protect-secrets.js` | antes de editar arquivo e antes de comando | Bloqueia senha, token e chave privada em arquivos e em `git commit` (varre staged, alterações e arquivos novos). Bloqueia `.env` real, `.git/`, `bin/` e `obj/`. Limita o agent `qa` à pasta `tests/`. |
 | H2 | `git-guard.js` | antes de comando | Bloqueia commit e push na `main`, push forçado, apagar a `main`, `gh pr merge` (inclusive `--auto`) e merge pela API. |
 | H3 | `dangerous-commands.js` | antes de comando | Bloqueia `git reset --hard`, `git clean -f`, `rm -rf` de pastas raiz, `DROP`/`TRUNCATE`, `dotnet ef database drop`, `database update 0`, `docker compose down -v`. Limita os comandos do agent `qa`. |
 | H4 | `protect-migrations.js` | antes de editar arquivo | Bloqueia edição de migration que já está na `main` e do `ModelSnapshot`. |
-| H5 | `format-on-edit.js` | depois de editar arquivo | `.cs` → `dotnet format whitespace`; frontend → Prettier e `oxlint --fix`. |
-| H6 | `build-check.js` | ao encerrar (via `stop-checks.js`) | `dotnet build` se mexeu no backend; `tsc -b` e oxlint se mexeu no frontend. |
+| H5 | `format-on-edit.js` | depois de editar arquivo | `.cs` de `src/` e `tests/` → `dotnet format whitespace`. |
+| H6 | `build-check.js` | ao encerrar (via `stop-checks.js`) | `dotnet build MtgDecks.slnx` se mexeu em código ou configuração de build. |
 | H7 | `domain-tests.js` | ao encerrar (via `stop-checks.js`) | Testes do Domain se mexeu nas regras de negócio. |
 | H8 | `commit-message.js` | antes de comando | Exige Conventional Commits na primeira linha (até 100 caracteres). |
 | H9 | `session-context.js` | início da sessão | Branch, alterações pendentes, PRs abertos, ferramentas, MySQL e migrations pendentes. |

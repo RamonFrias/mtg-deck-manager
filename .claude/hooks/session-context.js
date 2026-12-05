@@ -51,11 +51,11 @@ async function mysqlLine() {
 }
 
 async function migrationLines(root) {
-  const migrations = path.join(root, 'backend', 'src', 'MtgDecks.Infrastructure', 'Persistence', 'Migrations');
+  const migrations = path.join(root, 'src', 'MtgDecks.Infrastructure', 'Persistence', 'Migrations');
   if (!fs.existsSync(migrations)) return [];
   const r = await exec('dotnet', [
     'tool', 'run', 'dotnet-ef', 'migrations', 'list', '--json', '--no-build',
-    '--project', 'backend/src/MtgDecks.Infrastructure', '--startup-project', 'backend/src/MtgDecks.Api',
+    '--project', 'src/MtgDecks.Infrastructure', '--startup-project', 'src/MtgDecks.Api',
   ], { cwd: root, timeout: 30000 });
   const start = r.out.search(/^\s*\[/m);
   if (!r.ok || start < 0) return ['- Migrations: não consegui verificar (projeto sem build, banco fora do ar ou dotnet tool restore pendente).'];

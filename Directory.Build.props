@@ -1,5 +1,5 @@
 <Project>
-  <!-- Configuração comum a todos os projetos do backend. -->
+  <!-- Configuração comum a todos os projetos da solution. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <LangVersion>latest</LangVersion>

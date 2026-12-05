@@ -6,7 +6,7 @@
 
 const L = require('./lib');
 
-const MIGRATION = /^backend\/src\/[^/]+\/(?:.+\/)?Migrations\/[^/]+\.cs$/;
+const MIGRATION = /^src\/[^/]+\/(?:.+\/)?Migrations\/[^/]+\.cs$/;
 
 function existsOnMain(root, rel) {
   for (const ref of ['main', 'origin/main']) {

@@ -4,7 +4,7 @@
 
 ## Contexto
 
-Cada jogador tem conta própria, entra com nome de usuário e senha, e só pode alterar os próprios decks. O front é um SPA servido na mesma origem da API (proxy do Vite em dev).
+Cada jogador tem conta própria, entra com nome de usuário e senha, e só pode alterar os próprios decks. O front web é um SPA (em outro repositório, ADR 0006) servido na mesma origem da API: proxy do Vite em dev, proxy reverso em produção.
 
 ## Decisão
 

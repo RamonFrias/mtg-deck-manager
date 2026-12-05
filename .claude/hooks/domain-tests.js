@@ -7,7 +7,7 @@ const path = require('path');
 const fs = require('fs');
 const L = require('./lib');
 
-const PROJECT = 'backend/tests/MtgDecks.Domain.Tests/MtgDecks.Domain.Tests.csproj';
+const PROJECT = 'tests/MtgDecks.Domain.Tests/MtgDecks.Domain.Tests.csproj';
 
 function summarize(output) {
   const all = output.split(/\r?\n/).filter((l) => l.trim());

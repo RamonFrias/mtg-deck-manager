@@ -7,7 +7,7 @@ description: Cria ou altera uma entidade de domínio com suas regras, a configur
 
 ## 1. Domain primeiro, com teste
 
-Local: `backend/src/MtgDecks.Domain/<Agregado>/` e os testes em `backend/tests/MtgDecks.Domain.Tests/<Agregado>/`.
+Local: `src/MtgDecks.Domain/<Agregado>/` e os testes em `tests/MtgDecks.Domain.Tests/<Agregado>/`.
 
 - **Construtores e setters:** construtor privado, mais uma fábrica estática (`Deck.Criar(...)`) que valida tudo. Setters `private set`; quem muda o estado são métodos com nome de negócio (`TrocarCartas`, `Renomear`).
 - **Invariantes dentro da entidade:** a entidade nunca existe em estado inválido. Exemplo: a soma das cartas do deck principal respeita o formato, e cada carta tem no máximo 4 cópias, salvo básicos.
@@ -20,7 +20,7 @@ Escreva os testes antes ou junto. Cubra o caminho feliz e as bordas: 0, 1, o lim
 
 ## 2. Configuração do EF Core
 
-Local: `backend/src/MtgDecks.Infrastructure/Persistence/Configurations/<Entidade>Configuration.cs`, implementando `IEntityTypeConfiguration<T>` (o `AppDbContext` aplica tudo por assembly).
+Local: `src/MtgDecks.Infrastructure/Persistence/Configurations/<Entidade>Configuration.cs`, implementando `IEntityTypeConfiguration<T>` (o `AppDbContext` aplica tudo por assembly).
 
 - Nome da tabela no plural (`Decks`, `DeckCards`).
 - `HasMaxLength` em toda string. MySQL com `utf8mb4` tem limite de índice: strings indexadas com no máximo 191 a 255 caracteres.
@@ -38,5 +38,5 @@ Siga a skill `nova-migration`.
 
 ## 4. Conferir
 
-- `dotnet build backend/MtgDecks.slnx` e `dotnet test --solution backend/MtgDecks.slnx` verdes.
+- `dotnet build MtgDecks.slnx` e `dotnet test --solution MtgDecks.slnx` verdes.
 - Se a entidade mudou uma decisão de modelagem (ex.: como as cores são guardadas), registre um ADR (skill `adr`).

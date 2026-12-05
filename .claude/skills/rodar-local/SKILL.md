@@ -1,6 +1,6 @@
 ---
 name: rodar-local
-description: Sobe o ambiente local completo (MySQL, migrations, API .NET e frontend Vite) e confere se está tudo de pé. Use quando o usuário pedir para rodar, testar na mão ou ver o app funcionando.
+description: Sobe o ambiente local da API (MySQL, migrations e API .NET) e confere se está tudo de pé. Use quando o usuário pedir para rodar, testar na mão ou ver o app funcionando.
 ---
 
 # Rodar local
@@ -15,7 +15,7 @@ description: Sobe o ambiente local completo (MySQL, migrations, API .NET e front
 Confira se existe (sem mostrar o valor):
 
 ```bash
-dotnet user-secrets list --project backend/src/MtgDecks.Api | grep -c "ConnectionStrings:MtgDecks"
+dotnet user-secrets list --project src/MtgDecks.Api | grep -c "ConnectionStrings:MtgDecks"
 ```
 
 Se não existir, peça ao usuário para rodar o comando do README com a senha dele. **Nunca** digite, invente ou leia em voz alta a senha.
@@ -24,22 +24,18 @@ Se não existir, peça ao usuário para rodar o comando do README com a senha de
 
 ```bash
 dotnet tool restore
-dotnet tool run dotnet-ef database update --project backend/src/MtgDecks.Infrastructure --startup-project backend/src/MtgDecks.Api
+dotnet tool run dotnet-ef database update --project src/MtgDecks.Infrastructure --startup-project src/MtgDecks.Api
 ```
 
-## 4. API e frontend
+## 4. API
 
-Rode cada um em segundo plano (não bloqueie o terminal):
+Rode em segundo plano (não bloqueie o terminal): `dotnet run --project src/MtgDecks.Api` → http://localhost:5080 (documentação em `/scalar`).
 
-- API: `dotnet run --project backend/src/MtgDecks.Api` → http://localhost:5080 (documentação em `/scalar`).
-- Front: `npm run dev` em `frontend/` (rode `npm install` antes, se faltar `node_modules`) → http://localhost:5173.
-
-No app desktop, prefira o `preview_start` com uma configuração em `.claude/launch.json` para o front, e abra no navegador embutido.
+Para ver as telas, o frontend fica no repositório [mtg-deck-manager-web](https://github.com/RamonFrias/mtg-deck-manager-web), que tem a própria skill `rodar-local`.
 
 ## 5. Conferir
 
 - `GET http://localhost:5080/api/health` responde `{"status":"ok"}`.
-- A página inicial em http://localhost:5173 mostra "API no ar".
 - Se algo falhar, leia o log do processo antes de tentar de novo:
   - porta ocupada: 5080 ou 5173 já em uso;
   - connection string ausente: a API diz o comando para configurar;
