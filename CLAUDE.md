@@ -39,6 +39,7 @@ Regra de negócio sempre no Domain, nunca no endpoint nem nos clientes. Web e mo
 - Zonas: deck principal e sideboard.
 - Deck público ou privado; só o dono edita ou exclui.
 - Nome da carta com autocomplete da Scryfall, sempre via esta API (skill `scryfall`).
+- Conta (ADR 0007): nome de usuário até 50 caracteres, qualquer caractere, sem espaços nas pontas e sem diferenciar maiúsculas (acentos diferenciam); e-mail obrigatório e único; senha com 8 ou mais caracteres, maiúscula, minúscula, número e caractere especial; 5 erros bloqueiam por 5 minutos. As regras ficam em `AccountRules` (Domain); o Identity as usa pelos validadores da Infrastructure.
 
 ## Comandos
 
@@ -53,6 +54,9 @@ Gotchas:
 
 - `dotnet test` usa o Microsoft.Testing.Platform: passe `--solution`/`--project` e não use `--nologo`.
 - Connection string só via `dotnet user-secrets` (chave `ConnectionStrings:MtgDecks`). O MySQL local roda na 3306; o do docker-compose, na 3307.
+- Os testes de integração usam MySQL 8.4 no Testcontainers (`MySqlFixture`, compartilhado pela assembly): precisam do Docker. Use nomes únicos por teste, porque o banco é um só.
+- O provider da Oracle ignora o `UseCollation` do EF na hora de gerar o SQL: use `ForMySQLHasCollation`. A collation padrão do MySQL 8 ignora acentos e maiúsculas; confira a migration com `migrations script`.
+- `migrations add`/`remove` não precisam de banco, mas precisam de connection string: sem user-secrets, passe uma fictícia sem senha pela variável `ConnectionStrings__MtgDecks`; o `remove` tenta conectar se não tiver `--force`.
 - A API roda em http://localhost:5080; o web em dev (porta 5173) repassa `/api` para ela.
 
 ## Configuração do Claude Code neste repositório

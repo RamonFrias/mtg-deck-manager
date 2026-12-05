@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
 using MtgDecks.Api.Endpoints;
 using MtgDecks.Infrastructure;
 using Scalar.AspNetCore;
@@ -7,6 +9,15 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddAuthRateLimiting(builder.Configuration);
+
+if (builder.Environment.IsDevelopment())
+{
+    // Em dev a API roda em http://localhost:5080. Chrome e Firefox aceitam cookie Secure em localhost sem HTTPS,
+    // o Safari não: em Development o cookie só é Secure quando a requisição é HTTPS. Fora dele, sempre Secure.
+    builder.Services.PostConfigure<CookieAuthenticationOptions>(IdentityConstants.ApplicationScheme,
+        options => options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest);
+}
 
 var app = builder.Build();
 
@@ -19,7 +30,12 @@ if (app.Environment.IsDevelopment())
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
+app.UseAuthentication();
+app.UseAuthorization();
+app.UseRateLimiter();
+
 app.MapHealthEndpoints();
+app.MapAuthEndpoints();
 
 app.Run();
 
