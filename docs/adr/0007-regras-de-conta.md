@@ -1,6 +1,6 @@
 # 0007 · Regras de conta: nome de usuário, senha, e-mail e bloqueio
 
-**Status:** aceito · 2026-12-05
+**Status:** aceito · 2026-12-05 · a regra de caracteres do nome de usuário foi complementada pelo [0008](0008-nome-sem-caracteres-invisiveis.md)
 
 ## Contexto
 
