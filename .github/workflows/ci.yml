@@ -30,7 +30,7 @@ jobs:
       - name: Build
         run: dotnet build MtgDecks.slnx --no-restore --configuration Release
 
-      # Os testes com MySQL (Testcontainers) vão precisar de Docker, que já vem no runner do Ubuntu.
+      # Os testes de integração sobem MySQL no Testcontainers; o Docker já vem no runner do Ubuntu.
       - name: Testes
         run: dotnet test --solution MtgDecks.slnx --no-build --configuration Release
 

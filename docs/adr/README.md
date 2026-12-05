@@ -10,3 +10,4 @@ Cada decisão importante vira um arquivo curto: contexto, decisão, alternativas
 | [0004](0004-react-vite.md) | Frontend em React + Vite | Movido para o repositório web |
 | [0005](0005-regras-por-formato.md) | Regras de limite por formato de deck | Aceito |
 | [0006](0006-repositorios-separados.md) | API e web em repositórios separados | Aceito |
+| [0007](0007-regras-de-conta.md) | Regras de conta: nome de usuário, senha, e-mail e bloqueio | Aceito |
