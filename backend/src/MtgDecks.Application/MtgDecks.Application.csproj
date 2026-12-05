@@ -1,0 +1,6 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Casos de uso. Depende só do Domain; fala com o banco por interfaces que a Infrastructure implementa. -->
+  <ItemGroup>
+    <ProjectReference Include="..\MtgDecks.Domain\MtgDecks.Domain.csproj" />
+  </ItemGroup>
+</Project>

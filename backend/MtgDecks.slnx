@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MtgDecks.Api/MtgDecks.Api.csproj" />
+    <Project Path="src/MtgDecks.Application/MtgDecks.Application.csproj" />
+    <Project Path="src/MtgDecks.Domain/MtgDecks.Domain.csproj" />
+    <Project Path="src/MtgDecks.Infrastructure/MtgDecks.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MtgDecks.Api.Tests/MtgDecks.Api.Tests.csproj" />
+    <Project Path="tests/MtgDecks.Domain.Tests/MtgDecks.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
